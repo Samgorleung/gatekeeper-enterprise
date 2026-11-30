@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [2.44.0] - 2026-11-30
+
+### Summary
+1. **Gemini 4 Hydrogen Upgrade & `@google/genai` SDK v2.32.0 (`package.json`, `frontend/package.json`, `evaluate.ts`, `generate-briefing.ts`)**:
+   - Upgraded `@google/genai` from `^2.15.0` to `^2.32.0` across workspace manifests and updated `bun.lock`.
+   - Replaced hardcoded `gemini-3.8-flash` model strings with dynamic `process.env.GEMINI_MODEL || 'gemini-4-hydrogen'` resolution in both `/api/evaluate` and `/api/generate-briefing`.
+   - Configured explicit `thinkingConfig` (`ThinkingLevel.HIGH` when `deepAnalysis` is enabled, `ThinkingLevel.LOW` for standard evaluations and executive briefings) so standard runs remain low-latency on `gemini-4-hydrogen`.
+   - Updated the `/api/evaluate` system instruction persona to `"GateKeeper Enterprise"`, referenced the active `targetModel` in empty-response error messages, and returned the active model variable in `/api/generate-briefing` JSON responses.
+2. **GateKeeper Enterprise README Rebrand & Attribution (`README.md`)**:
+   - Rewrote `README.md` for GateKeeper Enterprise covering purpose, features, architecture, security controls, local setup (including optional `GEMINI_MODEL` override), and clear upstream attribution to the UK Government i.AI **IPA Scout** project with preserved MIT license notice.
+3. **Git Tracking & External Clone Resilience (`.gitignore`, `frontend/lib/firebase.ts`)**:
+   - Anchored the Python `lib/` ignore pattern to `/lib/` and added `!frontend/lib/` in root `.gitignore` so `frontend/lib/firebase.ts` and `frontend/lib/seedData.ts` are properly tracked in Git while keeping `firebase-applet-config.json` gitignored.
+   - Updated `frontend/lib/firebase.ts` to resolve `firebase-applet-config.json` gracefully with automatic fallback to `NEXT_PUBLIC_FIREBASE_*` environment variables or a safe unconfigured fallback on external GitHub clones.
+
+---
+
 ## [2.42.1] - 2026-10-05
 
 ### Summary
