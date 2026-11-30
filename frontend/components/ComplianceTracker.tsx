@@ -117,12 +117,12 @@ export const ComplianceTracker: React.FC<ComplianceTrackerProps> = ({
   const [currentUser, setCurrentUser] = useState<AuditorUser>({
     id: USER_ID || 'usr-reviewer-01',
     name: 'Assurance Lead',
-    email: 'samgorleung1224@gmail.com',
+    email: 'auditor@enterprise-assurance.internal',
     role: 'Lead Assurance Reviewer'
   });
   const [isUserModalOpen, setIsUserModalOpen] = useState<boolean>(false);
   const [userEditName, setUserEditName] = useState<string>('Assurance Lead');
-  const [userEditEmail, setUserEditEmail] = useState<string>('samgorleung1224@gmail.com');
+  const [userEditEmail, setUserEditEmail] = useState<string>('auditor@enterprise-assurance.internal');
   const [userEditRole, setUserEditRole] = useState<string>('Lead Assurance Reviewer');
 
   // Persistent Global Search Context
@@ -317,11 +317,11 @@ export const ComplianceTracker: React.FC<ComplianceTrackerProps> = ({
             setCurrentUser({
               id: user.id || USER_ID,
               name: user.name || 'Assurance Reviewer',
-              email: user.email || 'samgorleung1224@gmail.com',
+              email: user.email || 'auditor@enterprise-assurance.internal',
               role: user.role || 'Lead Assurance Reviewer'
             });
             setUserEditName(user.name || 'Assurance Reviewer');
-            setUserEditEmail(user.email || 'samgorleung1224@gmail.com');
+            setUserEditEmail(user.email || 'auditor@enterprise-assurance.internal');
           }
         }
       } catch (err) {

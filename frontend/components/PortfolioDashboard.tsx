@@ -279,7 +279,7 @@ export default function PortfolioDashboard() {
         projectId: dl.projectId,
         projectName: dl.projectName,
         action: activityAction,
-        actor: 'Lead Assurance Reviewer (samgorleung1224@gmail.com)',
+        actor: 'Lead Assurance Reviewer (auditor@enterprise-assurance.internal)',
         timestamp: 'Just now',
         type: nextStatus === 'Submitted' ? 'Sign-off' : 'Status Update',
         gate: dl.gate,
@@ -397,7 +397,7 @@ export default function PortfolioDashboard() {
                   projectId: rem.projectId || 'proj_01',
                   projectName: rem.projectName || 'A428 Black Cat to Caxton Gibbet Improvement',
                   action: rem.action || rem.summary || `Assurance review logged: ${rem.title || 'Audit check'}`,
-                  actor: rem.actor || rem.auditorName || 'Lead Assurance Reviewer (samgorleung1224@gmail.com)',
+                  actor: rem.actor || rem.auditorName || 'Lead Assurance Reviewer (auditor@enterprise-assurance.internal)',
                   timestamp: rem.timestamp ? new Date(rem.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now',
                   type: rem.type || 'Compliance Check',
                   gate: rem.gate || 'GATE_2',
@@ -464,7 +464,7 @@ export default function PortfolioDashboard() {
         },
         auditor: {
           name: 'Lead Assurance Reviewer',
-          email: 'samgorleung1224@gmail.com',
+          email: 'auditor@enterprise-assurance.internal',
           role: 'Principal Assurance Lead'
         },
         firestoreDbId: 'ai-studio-scout-d32152a8-4a4e-4ea6-84c3-214b5ae51fa5'
@@ -494,7 +494,7 @@ export default function PortfolioDashboard() {
         currentGate: project.currentGate,
         auditor: {
           name: project.leadAuditor || 'Lead Assurance Reviewer',
-          email: 'samgorleung1224@gmail.com',
+          email: 'auditor@enterprise-assurance.internal',
           role: 'Principal Assurance Lead'
         },
         metrics: {

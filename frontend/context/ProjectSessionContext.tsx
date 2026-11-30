@@ -27,7 +27,7 @@ const ProjectSessionContext = createContext<ProjectSessionContextType | undefine
 
 const LOCAL_STORAGE_ACTIVE_KEY = 'gatekeeper_active_project_id';
 const LOCAL_STORAGE_RECENT_KEY = 'gatekeeper_recent_projects';
-const DEFAULT_USER_ID = 'samgorleung1224@gmail.com';
+const DEFAULT_USER_ID = 'auditor@enterprise-assurance.internal';
 const FALLBACK_PROJECT_ID = 'proj_001';
 
 export const ProjectSessionProvider: React.FC<{ children: ReactNode }> = ({ children }) => {

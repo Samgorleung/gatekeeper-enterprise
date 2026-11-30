@@ -62,7 +62,7 @@ export const ComplianceTransitionTimeline: React.FC<ComplianceTransitionTimeline
   currentUser = {
     name: 'Lead Assurance Reviewer',
     role: 'Lead Assurance Reviewer',
-    email: 'samgorleung1224@gmail.com'
+    email: 'auditor@enterprise-assurance.internal'
   },
   mode = 'embedded'
 }) => {

@@ -82,8 +82,8 @@ export const fetchUser = async () => {
         console.warn('fetchUser notice, returning fallback profile:', e);
     }
     return {
-        id: 'samgorleung1224@gmail.com',
-        email: 'samgorleung1224@gmail.com',
+        id: 'auditor@enterprise-assurance.internal',
+        email: 'auditor@enterprise-assurance.internal',
         name: 'Assurance Lead Reviewer',
         role: 'Lead Assurance Reviewer'
     };

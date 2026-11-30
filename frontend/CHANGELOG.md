@@ -866,7 +866,7 @@ Implemented direct Google Cloud Firestore client SDK integration within the `Com
 #### 2. User Attribution & Per-User Check-Off Tracking
 - **Auditor Session Context**: Active reviewer profile (`currentUser`) dynamically loaded from `/api/user` and customizable via an in-app "Set Active Reviewer Identity" modal.
 - **Audit Sign-Off Attribution**: Checked-off requirements record `checkedBy`, `checkedByUserId`, `auditedAt`, and `updated_datetime` directly in the Firestore document schema.
-- **Audit Stamp Display**: Cards display verification attribution badge (e.g. `✓ Verified by samgorleung1224@gmail.com on 22/09/2026`).
+- **Audit Stamp Display**: Cards display verification attribution badge (e.g. `✓ Verified by auditor@enterprise-assurance.internal on 22/09/2026`).
 - **"My Audits" Quick Filter**: Auditor-specific filter toggle to isolate requirements checked off or audited by the active reviewer.
 
 ---

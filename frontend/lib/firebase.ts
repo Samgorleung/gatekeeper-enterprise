@@ -579,7 +579,7 @@ export async function logAuditActivity(activity: Partial<AuditActivity>): Promis
     assignedToEmail: activity.assignedToEmail,
     actorName: activity.actorName || 'Lead Assurance Reviewer',
     actorRole: activity.actorRole || 'Lead Assurance Reviewer',
-    actorEmail: activity.actorEmail || 'samgorleung1224@gmail.com',
+    actorEmail: activity.actorEmail || 'auditor@enterprise-assurance.internal',
     timestamp: activity.timestamp || new Date().toISOString(),
     gate: activity.gate || 'GATE_2',
     notes: activity.notes,

@@ -614,7 +614,7 @@ export async function exportPortfolioCompliancePdf(options: ExportPortfolioPdfOp
     filtersApplied,
     auditor = {
       name: 'Lead Assurance Reviewer',
-      email: 'samgorleung1224@gmail.com',
+      email: 'auditor@enterprise-assurance.internal',
       role: 'Principal Assurance Lead'
     },
     firestoreDbId = 'ai-studio-scout-d32152a8-4a4e-4ea6-84c3-214b5ae51fa5'
@@ -1249,7 +1249,7 @@ export async function exportProjectGatewayPackPdf(options: ExportGatewayPackPdfO
     deadlines = [],
     auditor = {
       name: 'Lead Assurance Reviewer',
-      email: 'samgorleung1224@gmail.com',
+      email: 'auditor@enterprise-assurance.internal',
       role: 'Principal Assurance Reviewer'
     },
     executiveRemarks,

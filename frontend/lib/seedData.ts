@@ -435,7 +435,7 @@ export const defaultTeamMembers: TeamMember[] = [
     id: 'user_02',
     name: 'Sam Leung',
     role: 'Lead Security Auditor',
-    email: 'samgorleung1224@gmail.com',
+    email: 'auditor@enterprise-assurance.internal',
     department: 'Cloud Security & Architecture',
     avatarColor: '#059669'
   },
@@ -727,7 +727,7 @@ export const recentAuditProgressMetrics: RecentProgressMetric[] = [
     projectId: 'proj_001',
     projectName: 'Enterprise Cloud & Data Platform Assurance',
     action: 'Verified GDPR Article 32 AES-256-GCM encryption at rest & TLS 1.3 in transit',
-    actor: 'Sam Leung (samgorleung1224@gmail.com)',
+    actor: 'Sam Leung (auditor@enterprise-assurance.internal)',
     actorName: 'Sam Leung',
     timestamp: '10 mins ago',
     type: 'Verification',
@@ -795,7 +795,7 @@ export const initialComplianceRequirements: ComplianceRequirementItem[] = [
     assignedTo: 'Sam Leung',
     assignedToName: 'Sam Leung',
     assignedToRole: 'Lead Security Auditor',
-    assignedToEmail: 'samgorleung1224@gmail.com',
+    assignedToEmail: 'auditor@enterprise-assurance.internal',
     assignedAt: '2026-10-01T09:00:00.000Z',
     dueDate: '2026-10-25',
     lastUpdated: '2026-10-04T14:30:00.000Z',
@@ -865,7 +865,7 @@ export const initialComplianceRequirements: ComplianceRequirementItem[] = [
     assignedTo: 'Sam Leung',
     assignedToName: 'Sam Leung',
     assignedToRole: 'Lead Security Auditor',
-    assignedToEmail: 'samgorleung1224@gmail.com',
+    assignedToEmail: 'auditor@enterprise-assurance.internal',
     assignedAt: '2026-10-03T15:00:00.000Z',
     dueDate: '2026-10-20',
     lastUpdated: '2026-10-05T08:45:00.000Z',
@@ -970,7 +970,7 @@ export const initialComplianceRequirements: ComplianceRequirementItem[] = [
     assignedTo: 'Sam Leung',
     assignedToName: 'Sam Leung',
     assignedToRole: 'Lead Security Auditor',
-    assignedToEmail: 'samgorleung1224@gmail.com',
+    assignedToEmail: 'auditor@enterprise-assurance.internal',
     assignedAt: '2026-09-28T10:00:00.000Z',
     dueDate: '2026-10-30',
     lastUpdated: '2026-10-05T14:00:00.000Z',
@@ -992,7 +992,7 @@ export const initialComplianceComments: ComplianceComment[] = [
     createdAt: '2026-10-04T15:20:00.000Z',
     updatedAt: null,
     authorName: 'Sam Leung',
-    authorEmail: 'samgorleung1224@gmail.com',
+    authorEmail: 'auditor@enterprise-assurance.internal',
     authorRole: 'Lead Security Auditor',
     authorAvatarColor: '#059669',
     status: 'open',
@@ -1017,7 +1017,7 @@ export const initialComplianceComments: ComplianceComment[] = [
     resolvedAt: '2026-10-04T16:00:00.000Z',
     tag: 'Signoff Condition',
     likes: 3,
-    likedBy: ['samgorleung1224@gmail.com', 'elena.rostova@enterprise-assurance.internal', 'marcus.brody@enterprise-assurance.internal']
+    likedBy: ['auditor@enterprise-assurance.internal', 'elena.rostova@enterprise-assurance.internal', 'marcus.brody@enterprise-assurance.internal']
   }
 ];
 
@@ -1071,7 +1071,7 @@ export const initialAuditActivities: AuditActivity[] = [
     actor: 'Sam Leung',
     actorName: 'Sam Leung',
     actorRole: 'Lead Security Auditor',
-    actorEmail: 'samgorleung1224@gmail.com',
+    actorEmail: 'auditor@enterprise-assurance.internal',
     user: 'Sam Leung',
     userRole: 'Lead Security Auditor',
     gate: 'GATE_2',
