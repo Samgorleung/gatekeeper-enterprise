@@ -6,21 +6,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [2.44.0] - 2026-11-30
-
-### Summary
-1. **Gemini 4 Hydrogen (`gemini-4-hydrogen`) & `@google/genai` SDK Upgrade (`package.json`, `frontend/package.json`, `bun.lock`, `evaluate.ts`, `generate-briefing.ts`)**:
-   - Upgraded `@google/genai` from `^2.15.0` to `^2.32.0` across workspace manifests and updated `bun.lock`.
-   - Replaced hardcoded `gemini-3.8-flash` model strings in `/api/evaluate` and `/api/generate-briefing` with `process.env.GEMINI_MODEL || 'gemini-4-hydrogen'`.
-   - Explicitly set `thinkingConfig` in `/api/evaluate` (`ThinkingLevel.HIGH` when `deepAnalysis` is enabled, `ThinkingLevel.LOW` for standard evaluations) and `ThinkingLevel.LOW` in `/api/generate-briefing` to keep standard runs fast on Hydrogen.
-   - Updated `/api/evaluate` empty-response error handling to reference the active `targetModel` and renamed the system instruction persona from `"GuardianAI"` to `"GateKeeper Enterprise"`.
-   - Returned the resolved active `targetModel` in `/api/generate-briefing` JSON responses.
-2. **GateKeeper Enterprise Documentation & Upstream Attribution (`README.md`)**:
-   - Rewrote `README.md` for GateKeeper Enterprise covering purpose, features, Next.js/Gemini/Firebase architecture, security controls, and local setup instructions (including the optional `GEMINI_MODEL` override in `.env.local`).
-   - Added an Attribution & License section crediting the original UK Government i.AI **IPA Scout** project while preserving the upstream MIT License notice (`Copyright (c) 2024 i.AI`).
-
----
-
 ## [2.43.0] - 2026-10-18
 
 ### Summary
