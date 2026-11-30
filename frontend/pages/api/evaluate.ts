@@ -1,5 +1,5 @@
 import { NextApiRequest, NextApiResponse } from 'next';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { saveFirestoreEvaluation } from '@/lib/firebase';
 
 let aiInstance: GoogleGenAI | null = null;
@@ -19,7 +19,14 @@ function getAIClient(): GoogleGenAI | null {
     return null;
   }
   if (!aiInstance) {
-    aiInstance = new GoogleGenAI({ apiKey });
+    aiInstance = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build'
+        }
+      }
+    });
   }
   return aiInstance;
 }
@@ -60,7 +67,7 @@ export default async function handler(
       return;
     }
 
-    const targetModel = 'gemini-3.8-flash';
+    const targetModel = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
     const targetEntity = targetInput;
     const targetProject = projectName ? String(projectName).trim() : 'Enterprise System Architecture';
     const targetGate = reviewType ? String(reviewType).trim() : 'GATE_2';
@@ -82,7 +89,7 @@ export default async function handler(
       return;
     }
 
-    // System instructions enforce GuardianAI compliance rules and regulatory standards strictly
+    // System instructions enforce GateKeeper Enterprise compliance rules and regulatory standards strictly
     let frameworkRules = '';
     if (targetFramework === 'AI_GOVERNANCE') {
       frameworkRules = `Evaluate against EU AI Act conformity, prompt injection defense, PII sanitization in RAG embeddings, model hallucination boundaries, and transparent user notification.`;
@@ -92,7 +99,7 @@ export default async function handler(
       frameworkRules = `Evaluate against GDPR regulatory framework (Article 5 Principles, Article 6 Lawfulness, Article 17 Right to Erasure, Article 25 Privacy by Design, Article 32 Security of Processing), SOC 2 Type II controls, and ISO 27001 encryption standards. Flag missing encryption at rest/in transit, unmasked logging, missing retention limits, or improper cross-border transfers.`;
     }
 
-    const systemInstruction = `You are "GuardianAI," an autonomous Enterprise Project Compliance & Audit Agent.
+    const systemInstruction = `You are "GateKeeper Enterprise," an autonomous Enterprise Project Compliance & Audit Agent.
 Your mission is to systematically evaluate project documentation, software architectures, database schemas, and data pipelines against regulatory frameworks to flag privacy & security risks and generate actionable remediation tasks.
 Focus framework: ${targetFramework}.
 ${frameworkRules}
@@ -172,15 +179,11 @@ Operational Constraints:
     const config: any = {
       systemInstruction,
       responseMimeType: 'application/json',
-      responseSchema
+      responseSchema,
+      thinkingConfig: {
+        thinkingLevel: deepAnalysis ? ThinkingLevel.HIGH : ThinkingLevel.LOW
+      }
     };
-
-    // If deepAnalysis is enabled, configure thinking level without legacy parameters
-    if (deepAnalysis) {
-      config.thinkingConfig = {
-        thinkingLevel: 'HIGH'
-      };
-    }
 
     const response = await ai.models.generateContent({
       model: targetModel,
@@ -190,7 +193,7 @@ Operational Constraints:
 
     const responseText = response.text?.trim();
     if (!responseText) {
-      res.status(502).json({ error: 'Gemini 3.8 Flash returned an empty response. Please retry.' });
+      res.status(502).json({ error: `${targetModel} returned an empty response. Please retry.` });
       return;
     }
 

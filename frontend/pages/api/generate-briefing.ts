@@ -1,5 +1,5 @@
 import { NextApiRequest, NextApiResponse } from 'next';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 
 let aiInstance: GoogleGenAI | null = null;
 
@@ -15,7 +15,14 @@ function getAIClient(): GoogleGenAI | null {
   const apiKey = getApiKey();
   if (!apiKey) return null;
   if (!aiInstance) {
-    aiInstance = new GoogleGenAI({ apiKey });
+    aiInstance = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build'
+        }
+      }
+    });
   }
   return aiInstance;
 }
@@ -70,6 +77,7 @@ export default async function handler(
       .map((r: any) => `${r.category} (${r.severity})`)
       .join(', ');
 
+    const targetModel = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
     const ai = getAIClient();
 
     if (ai) {
@@ -91,11 +99,14 @@ Requirements:
 4. Output plain text without markdown formatting or bullet points so it fits seamlessly into the official PDF signature block.`;
 
       const response = await ai.models.generateContent({
-        model: 'gemini-3.8-flash',
+        model: targetModel,
         contents: prompt,
         config: {
           systemInstruction:
-            'You are a Senior Assurance Review Lead for GateKeeper Enterprise Assurance & Governance Committee. Generate executive assurance determinations conforming strictly to enterprise stage-gate standards.'
+            'You are a Senior Assurance Review Lead for GateKeeper Enterprise Assurance & Governance Committee. Generate executive assurance determinations conforming strictly to enterprise stage-gate standards.',
+          thinkingConfig: {
+            thinkingLevel: ThinkingLevel.LOW
+          }
         }
       });
 
@@ -103,7 +114,7 @@ Requirements:
       if (text) {
         res.status(200).json({
           briefing: text,
-          model: 'gemini-3.8-flash',
+          model: targetModel,
           status: 'success'
         });
         return;

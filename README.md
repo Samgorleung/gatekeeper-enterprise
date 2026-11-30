@@ -69,7 +69,7 @@ GateKeeper Enterprise is structured as a full-stack TypeScript application power
 | :--- | :--- |
 | **Web Framework & UI** | Next.js 14 (Pages Router), React 18, TypeScript, Tailwind CSS, Material UI, Framer Motion |
 | **Data Visualization & Export** | Recharts, D3, AG Grid, `pdfjs-dist`, `jspdf`, `jspdf-autotable` |
-| **AI Engine** | `@google/genai` TypeScript SDK (`gemini-3.8-flash`) via server-side API routes |
+| **AI Engine** | `@google/genai` TypeScript SDK (`gemini-4-hydrogen`) via server-side API routes |
 | **Database & Storage** | Google Cloud Firestore & Firebase Storage |
 
 ### Security & Governance Controls
@@ -98,10 +98,12 @@ npm install --prefix frontend
 
 ### 2. Configure Environment Variables
 
-Create a `.env.local` file inside `frontend/` (git-ignored) and set your Gemini API key:
+Create a `.env.local` file inside `frontend/` (git-ignored) and set your Gemini API key (with an optional `GEMINI_MODEL` override, which defaults to `gemini-4-hydrogen`):
 
 ```bash
 GEMINI_API_KEY=your_gemini_api_key
+# Optional: override default model (defaults to gemini-4-hydrogen)
+# GEMINI_MODEL=gemini-4-hydrogen
 ```
 
 > Never commit API keys or `.env*` files. All `.env*` files are excluded via `.gitignore`.
